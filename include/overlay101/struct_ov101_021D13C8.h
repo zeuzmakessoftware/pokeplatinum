@@ -16,7 +16,7 @@
 #include "narc.h"
 #include "overworld_anim_manager.h"
 
-typedef struct UnkStruct_ov101_021D13C8_t {
+typedef struct SlotMachine_t {
     u32 unk_00;
     u32 unk_04;
     u32 unk_08;
@@ -34,25 +34,25 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 unk_38;
     u32 unk_3C;
     u32 unk_40;
-    UnkEnum_ov101_021D9688 unk_44;
-    u32 unk_48;
-    UnkEnum_ov101_021D9934_1 unk_4C;
-    UnkEnum_ov101_021D9934 unk_50;
-    u32 unk_54[3];
-    int unk_60;
-    int unk_64;
+    SlotSymbol winningSymbol;
+    u32 winningLines;
+    ClefairyKind clefairyKind;
+    ClefairyBonusProfile clefairyProfile;
+    u32 reelStopButtons[SLOT_REEL_COUNT];
+    int coins;
+    int payout;
     int unk_68;
-    fx32 unk_6C;
-    int unk_70;
-    u32 unk_74;
+    fx32 stateTimer;
+    int fullReelSlipEnabled;
+    u32 outcomeFlags;
     u32 unk_78;
-    UnkEnum_ov101_021D394C unk_7C[3];
-    int unk_88;
-    fx32 unk_8C;
-    fx32 unk_90[3];
-    fx32 unk_9C[3];
-    int unk_A8[3];
-    UnkStruct_ov101_021D2D88 unk_B4[3];
+    SlotReelState reelStates[SLOT_REEL_COUNT];
+    int machineClass;
+    fx32 reelSpeed;
+    fx32 reelPositions[SLOT_REEL_COUNT];
+    fx32 reelBounceOffsets[SLOT_REEL_COUNT];
+    int reelSymbolIndices[SLOT_REEL_COUNT];
+    SlotReelController reelControllers[SLOT_REEL_COUNT];
     UnkStruct_ov101_021D4714 unk_120;
     UnkStruct_ov101_021D4764 unk_13C;
     UnkStruct_ov101_021D4F58 unk_184;
@@ -94,6 +94,6 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 unk_4BC;
     u32 unk_4C0;
     int msgBoxFrame;
-} UnkStruct_ov101_021D13C8;
+} SlotMachine;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D13C8_H

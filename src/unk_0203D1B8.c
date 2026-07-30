@@ -206,13 +206,13 @@ typedef struct {
 } UnkStruct_0203DE98;
 
 typedef struct {
-    int unk_00;
+    int coins;
     s64 startTime;
-    UnkStruct_0203E348 unk_0C;
-} UnkStruct_0203E35C;
+    SlotMachineAppArgs args;
+} SlotMachineTaskData;
 
 static void sub_0203DF68(FieldTask *taskMan);
-static u8 sub_0203E484(SaveData *saveData, u8 slotMachineID);
+static u8 SlotMachine_GetRandomizedMachineClass(SaveData *saveData, u8 slotMachineID);
 
 static BOOL ApplicationInit_Battle(ApplicationManager *appMan, int *state)
 {
@@ -1483,7 +1483,7 @@ void FieldSystem_HatchEgg(FieldSystem *fieldSystem)
     EggHatch_HatchEgg(fieldSystem->task, &args);
 }
 
-BOOL sub_0203E348(FieldSystem *fieldSystem, UnkStruct_0203E348 *param1)
+BOOL FieldSystem_StartSlotMachineApp(FieldSystem *fieldSystem, SlotMachineAppArgs *args)
 {
     FS_EXTERN_OVERLAY(overlay101);
 
@@ -1494,7 +1494,7 @@ BOOL sub_0203E348(FieldSystem *fieldSystem, UnkStruct_0203E348 *param1)
         FS_OVERLAY_ID(overlay101)
     };
 
-    FieldSystem_StartChildProcess(fieldSystem, &appTemplate, param1);
+    FieldSystem_StartChildProcess(fieldSystem, &appTemplate, args);
     return 1;
 }
 
@@ -1502,12 +1502,12 @@ static BOOL sub_0203E35C(FieldTask *taskMan)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(taskMan);
     VarsFlags *v1 = SaveData_GetVarsFlags(fieldSystem->saveData);
-    UnkStruct_0203E35C *v2 = FieldTask_GetEnv(taskMan);
+    SlotMachineTaskData *taskData = FieldTask_GetEnv(taskMan);
     int *v3 = FieldTask_GetState(taskMan);
 
     switch (*v3) {
     case 0:
-        sub_0203E348(fieldSystem, &v2->unk_0C);
+        FieldSystem_StartSlotMachineApp(fieldSystem, &taskData->args);
         (*v3)++;
         break;
     case 1:
@@ -1515,16 +1515,16 @@ static BOOL sub_0203E35C(FieldTask *taskMan)
             u16 *coins = SaveData_GetCoins(fieldSystem->saveData);
             s64 timeStamp = GetTimestamp();
 
-            sub_0206DD38(fieldSystem, Coins_GetValue(coins), v2->unk_00, TimeElapsed(v2->startTime, timeStamp) / 60);
-            Coins_SetValue(SaveData_GetCoins(fieldSystem->saveData), v2->unk_00);
+            sub_0206DD38(fieldSystem, Coins_GetValue(coins), taskData->coins, TimeElapsed(taskData->startTime, timeStamp) / 60);
+            Coins_SetValue(SaveData_GetCoins(fieldSystem->saveData), taskData->coins);
 
             int bonusRoundsWins = SystemVars_GetConsecutiveBonusRoundWins(v1);
 
-            if (v2->unk_0C.unk_0C > bonusRoundsWins) {
-                SystemVars_SetConsecutiveBonusRoundWins(v1, v2->unk_0C.unk_0C);
+            if (taskData->args.maxBonusRoundStreak > bonusRoundsWins) {
+                SystemVars_SetConsecutiveBonusRoundWins(v1, taskData->args.maxBonusRoundStreak);
             }
 
-            Heap_Free(v2);
+            Heap_Free(taskData);
             return 1;
         }
         break;
@@ -1533,22 +1533,22 @@ static BOOL sub_0203E35C(FieldTask *taskMan)
     return 0;
 }
 
-void sub_0203E414(FieldTask *task, int slotMachineID)
+void FieldTask_StartSlotMachine(FieldTask *task, int slotMachineID)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     Options *options = SaveData_GetOptions(fieldSystem->saveData);
-    UnkStruct_0203E35C *v2 = Heap_Alloc(HEAP_ID_FIELD3, sizeof(UnkStruct_0203E35C));
+    SlotMachineTaskData *taskData = Heap_Alloc(HEAP_ID_FIELD3, sizeof(SlotMachineTaskData));
 
-    v2->unk_0C.unk_00 = &v2->unk_00;
-    v2->unk_00 = Coins_GetValue(SaveData_GetCoins(fieldSystem->saveData));
-    v2->startTime = GetTimestamp();
-    v2->unk_0C.records = SaveData_GetGameRecords(fieldSystem->saveData);
-    v2->unk_0C.unk_0C = 0;
-    v2->unk_0C.msgBoxFrame = Options_Frame(options);
-    v2->unk_0C.unk_04 = sub_0203E484(fieldSystem->saveData, slotMachineID);
+    taskData->args.coins = &taskData->coins;
+    taskData->coins = Coins_GetValue(SaveData_GetCoins(fieldSystem->saveData));
+    taskData->startTime = GetTimestamp();
+    taskData->args.records = SaveData_GetGameRecords(fieldSystem->saveData);
+    taskData->args.maxBonusRoundStreak = 0;
+    taskData->args.msgBoxFrame = Options_Frame(options);
+    taskData->args.machineClass = SlotMachine_GetRandomizedMachineClass(fieldSystem->saveData, slotMachineID);
 
     GameRecords_IncrementTrainerScore(SaveData_GetGameRecords(fieldSystem->saveData), TRAINER_SCORE_EVENT_UNK_05);
-    FieldTask_InitCall(task, sub_0203E35C, v2);
+    FieldTask_InitCall(task, sub_0203E35C, taskData);
 }
 
 enum SlotMachineID {
@@ -1567,10 +1567,9 @@ enum SlotMachineID {
     SLOT_MACHINE_COUNT
 };
 
-static u8 sub_0203E484(SaveData *saveData, u8 slotMachineID)
+static u8 SlotMachine_GetRandomizedMachineClass(SaveData *saveData, u8 slotMachineID)
 {
-    // Chances? Modes?
-    static const u8 v0[SLOT_MACHINE_COUNT] = {
+    static const u8 baseMachineClasses[SLOT_MACHINE_COUNT] = {
         [SLOT_MACHINE_0] = 0,
         [SLOT_MACHINE_1] = 5,
         [SLOT_MACHINE_2] = 1,
@@ -1586,25 +1585,25 @@ static u8 sub_0203E484(SaveData *saveData, u8 slotMachineID)
     };
     RecordMixedRNG *recordMixRNG = SaveData_GetRecordMixedRNG(saveData);
     u32 oldSeed;
-    u8 v3[SLOT_MACHINE_COUNT];
+    u8 shuffledMachineClasses[SLOT_MACHINE_COUNT];
     u8 i, j, slot, temp;
 
     oldSeed = LCRNG_GetSeed();
 
     LCRNG_SetSeed(RecordMixedRNG_GetRand(recordMixRNG));
-    MI_CpuCopy8(v0, v3, sizeof(v3));
+    MI_CpuCopy8(baseMachineClasses, shuffledMachineClasses, sizeof(shuffledMachineClasses));
 
     for (i = 0; i < SLOT_MACHINE_COUNT; i++) {
         for (j = i + 1; j < SLOT_MACHINE_COUNT; j++) {
             slot = LCRNG_Next() % SLOT_MACHINE_COUNT;
-            temp = v3[i];
-            v3[i] = v3[slot];
-            v3[slot] = temp;
+            temp = shuffledMachineClasses[i];
+            shuffledMachineClasses[i] = shuffledMachineClasses[slot];
+            shuffledMachineClasses[slot] = temp;
         }
     }
 
     LCRNG_SetSeed(oldSeed);
-    return v3[slotMachineID];
+    return shuffledMachineClasses[slotMachineID];
 }
 
 static BOOL FieldTask_AccessoryShop(FieldTask *task)

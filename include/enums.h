@@ -44,21 +44,34 @@ typedef enum {
 } UnkEnum_0202F510;
 
 typedef enum {
-    UnkEnum_ov101_021D9688_00 = 0,
-    UnkEnum_ov101_021D9688_01,
-    UnkEnum_ov101_021D9688_02,
-    UnkEnum_ov101_021D9688_03,
-    UnkEnum_ov101_021D9688_04,
-    UnkEnum_ov101_021D9688_05,
-    UnkEnum_ov101_021D9688_06,
-} UnkEnum_ov101_021D9688;
+    SLOT_SYMBOL_SEVEN = 0,
+    SLOT_SYMBOL_GALACTIC,
+    SLOT_SYMBOL_REPLAY,
+    SLOT_SYMBOL_POKE_BALL,
+    SLOT_SYMBOL_PIKACHU,
+    SLOT_SYMBOL_MOON_STONE,
+    SLOT_SYMBOL_NONE,
+} SlotSymbol;
 
 typedef enum {
-    UnkEnum_ov101_021D2BDC_00,
-    UnkEnum_ov101_021D2BDC_01,
-    UnkEnum_ov101_021D2BDC_02,
-    UnkEnum_ov101_021D2BDC_03,
-} UnkEnum_ov101_021D2BDC;
+    SLOT_OUTCOME_REPLAY = 1 << 0,
+    SLOT_OUTCOME_CLEFAIRY_REPLAY = 1 << 1,
+    SLOT_OUTCOME_POKE_BALL = 1 << 2,
+    SLOT_OUTCOME_CLEFAIRY_POKE_BALL = 1 << 3,
+    SLOT_OUTCOME_PIKACHU = 1 << 4,
+    SLOT_OUTCOME_CLEFAIRY_PIKACHU = 1 << 5,
+    SLOT_OUTCOME_MOON_STONE = 1 << 6,
+    SLOT_OUTCOME_CLEFAIRY_MOON_STONE = 1 << 7,
+    SLOT_OUTCOME_GALACTIC = 1 << 8,
+    SLOT_OUTCOME_SEVEN = 1 << 9,
+} SlotOutcome;
+
+typedef enum {
+    SLOT_REEL_LEFT,
+    SLOT_REEL_MIDDLE,
+    SLOT_REEL_RIGHT,
+    SLOT_REEL_COUNT,
+} SlotReel;
 
 typedef enum {
     UnkEnum_ov101_021D4F58_00 = 0,
@@ -70,19 +83,19 @@ typedef enum {
 } UnkEnum_ov101_021D4F58;
 
 typedef enum {
-    UnkEnum_ov101_021D394C_00 = 0,
-    UnkEnum_ov101_021D394C_01,
-    UnkEnum_ov101_021D394C_02,
-} UnkEnum_ov101_021D394C;
+    SLOT_REEL_STATE_STOPPED = 0,
+    SLOT_REEL_STATE_SPINNING,
+    SLOT_REEL_STATE_STOPPING,
+} SlotReelState;
 
 typedef enum {
-    UnkEnum_ov101_021D5814_00 = 0,
-    UnkEnum_ov101_021D5814_01,
-    UnkEnum_ov101_021D5814_02,
-    UnkEnum_ov101_021D5814_03,
-    UnkEnum_ov101_021D5814_04,
-    UnkEnum_ov101_021D5814_05,
-} UnkEnum_ov101_021D5814;
+    SLOT_BALL_POKE_BALL = 0,
+    SLOT_BALL_GREAT_BALL,
+    SLOT_BALL_ULTRA_BALL,
+    SLOT_BALL_SAFARI_BALL,
+    SLOT_BALL_PREMIER_BALL,
+    SLOT_BALL_COUNT,
+} SlotBall;
 
 typedef enum {
     UnkEnum_ov101_021D5D90_00 = 0,
@@ -116,11 +129,11 @@ typedef enum {
 } UnkEnum_ov101_021D679C;
 
 typedef enum {
-    UnkEnum_ov101_021D4550_00 = 0,
-    UnkEnum_ov101_021D4550_01,
-    UnkEnum_ov101_021D4550_02,
-    UnkEnum_ov101_021D4550_03,
-} UnkEnum_ov101_021D4550;
+    BONUS_TRANSITION_CONTINUE = 0,
+    BONUS_TRANSITION_SPECIAL,
+    BONUS_TRANSITION_STANDARD,
+    BONUS_TRANSITION_COUNT,
+} BonusTransition;
 
 typedef enum {
     UnkEnum_ov101_021D77E4_00 = 0,
@@ -128,21 +141,21 @@ typedef enum {
 } UnkEnum_ov101_021D77E4;
 
 typedef enum {
-    UnkEnum_ov101_021D9934_00 = 0,
-    UnkEnum_ov101_021D9934_01,
-    UnkEnum_ov101_021D9934_02,
-    UnkEnum_ov101_021D9934_03,
-    UnkEnum_ov101_021D9934_04,
-    UnkEnum_ov101_021D9934_05,
-    UnkEnum_ov101_021D9934_06,
-} UnkEnum_ov101_021D9934;
+    CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT = 0,
+    CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT,
+    CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT,
+    CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT,
+    CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT,
+    CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT,
+    CLEFAIRY_PROFILE_COUNT,
+} ClefairyBonusProfile;
 
 typedef enum {
-    UnkEnum_ov101_021D9934_1_00 = 0,
-    UnkEnum_ov101_021D9934_1_01,
-    UnkEnum_ov101_021D9934_1_02,
-    UnkEnum_ov101_021D9934_1_03,
-} UnkEnum_ov101_021D9934_1;
+    CLEFAIRY_KIND_DITTO = 0,
+    CLEFAIRY_KIND_NORMAL,
+    CLEFAIRY_KIND_SHINY,
+    CLEFAIRY_KIND_COUNT,
+} ClefairyKind;
 
 typedef enum {
     UnkEnum_ov101_021D9AE4_00 = 0,

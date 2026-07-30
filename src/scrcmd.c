@@ -5830,7 +5830,7 @@ static BOOL ScrCmd_267(ScriptContext *ctx)
 {
     u16 slotMachineID = ScriptContext_GetVar(ctx);
 
-    sub_0203E414(ctx->fieldSystem->task, slotMachineID);
+    FieldTask_StartSlotMachine(ctx->fieldSystem->task, slotMachineID);
     return TRUE;
 }
 

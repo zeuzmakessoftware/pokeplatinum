@@ -14,9 +14,9 @@ typedef struct {
     u32 unk_0C;
     int unk_10;
     int unk_14;
-    UnkEnum_ov101_021D5814 unk_18;
+    SlotBall unk_18;
     UnkEnum_ov101_021D6764 unk_1C;
-    UnkStruct_ov101_021D13C8 *unk_20;
+    SlotMachine *unk_20;
     SysTask *unk_24;
     OverworldAnimManager *unk_28;
     OverworldAnimManager *unk_2C;

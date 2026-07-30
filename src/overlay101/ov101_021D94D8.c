@@ -23,97 +23,97 @@
 
 #include "enums.h"
 
-const UnkEnum_ov101_021D9688 Unk_ov101_021D9688[3][21] = {
+const SlotSymbol sReelSymbolStrips[3][21] = {
     {
-        0x5,
-        0x3,
-        0x1,
-        0x0,
-        0x2,
-        0x4,
-        0x5,
-        0x3,
-        0x1,
-        0x2,
-        0x4,
-        0x5,
-        0x3,
-        0x1,
-        0x2,
-        0x4,
-        0x5,
-        0x2,
-        0x0,
-        0x2,
-        0x4,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_PIKACHU,
     },
     {
-        0x3,
-        0x0,
-        0x1,
-        0x5,
-        0x4,
-        0x2,
-        0x3,
-        0x0,
-        0x5,
-        0x4,
-        0x2,
-        0x3,
-        0x0,
-        0x5,
-        0x4,
-        0x2,
-        0x3,
-        0x1,
-        0x5,
-        0x4,
-        0x2,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
     },
     {
-        0x4,
-        0x2,
-        0x1,
-        0x0,
-        0x2,
-        0x5,
-        0x4,
-        0x2,
-        0x1,
-        0x3,
-        0x5,
-        0x4,
-        0x2,
-        0x1,
-        0x3,
-        0x5,
-        0x4,
-        0x2,
-        0x0,
-        0x3,
-        0x5,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_GALACTIC,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_MOON_STONE,
+        SLOT_SYMBOL_PIKACHU,
+        SLOT_SYMBOL_REPLAY,
+        SLOT_SYMBOL_SEVEN,
+        SLOT_SYMBOL_POKE_BALL,
+        SLOT_SYMBOL_MOON_STONE,
     },
 };
 
-const int Unk_ov101_021D9550[6] = {
-    0x64,
-    0x64,
-    0x0,
-    0x2,
-    0xA,
-    0xF
+const int sNormalPayouts[SLOT_SYMBOL_NONE] = {
+    [SLOT_SYMBOL_SEVEN] = 100,
+    [SLOT_SYMBOL_GALACTIC] = 100,
+    [SLOT_SYMBOL_REPLAY] = 0,
+    [SLOT_SYMBOL_POKE_BALL] = 2,
+    [SLOT_SYMBOL_PIKACHU] = 10,
+    [SLOT_SYMBOL_MOON_STONE] = 15
 };
 
-const int Unk_ov101_021D94F0[6] = {
-    0x64,
-    0x64,
-    0xF,
-    0x2,
-    0xA,
-    0xF
+const int sBonusPayouts[SLOT_SYMBOL_NONE] = {
+    [SLOT_SYMBOL_SEVEN] = 100,
+    [SLOT_SYMBOL_GALACTIC] = 100,
+    [SLOT_SYMBOL_REPLAY] = 15,
+    [SLOT_SYMBOL_POKE_BALL] = 2,
+    [SLOT_SYMBOL_PIKACHU] = 10,
+    [SLOT_SYMBOL_MOON_STONE] = 15
 };
 
-const u32 Unk_ov101_021D9520[6] = {
+const u32 sRegularOutcomeChance[6] = {
     0x19,
     0x19,
     0x1E,
@@ -122,7 +122,7 @@ const u32 Unk_ov101_021D9520[6] = {
     0x23
 };
 
-const UnkStruct_ov101_021D95C8 Unk_ov101_021D95C8[6] = {
+const SlotOutcomeChances sRegularOutcomeWeights[6] = {
     {
         { 0x1, 0x4 },
         { 0x2, 0xD },
@@ -161,7 +161,7 @@ const UnkStruct_ov101_021D95C8 Unk_ov101_021D95C8[6] = {
     },
 };
 
-const u32 Unk_ov101_021D94D8[6] = {
+const u32 sSpecificBallChance[6] = {
     0x50,
     0x50,
     0x50,
@@ -170,58 +170,58 @@ const u32 Unk_ov101_021D94D8[6] = {
     0x46
 };
 
-const UnkStruct_ov101_021D9934 Unk_ov101_021D9934[6][UnkEnum_ov101_021D9934_06] = {
+const ClefairyProfileChance sClefairyProfileWeights[6][CLEFAIRY_PROFILE_COUNT] = {
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xA, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xA, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x32, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
+        { 0xA, CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0xA, CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xA, CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xF, CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0x32, CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xA, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xA, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x32, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
+        { 0xA, CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0xA, CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xA, CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xF, CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0x32, CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xF, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xA, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x28, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
+        { 0xF, CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0xA, CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xF, CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xF, CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0x28, CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xF, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xF, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x28, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
+        { 0xF, CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0xF, CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xF, CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xA, CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0x28, CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0x14, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xF, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0x14, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x1E, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
+        { 0x14, CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0xF, CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0x14, CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xA, CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0x1E, CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0x14, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xF, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0x14, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x1E, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, CLEFAIRY_PROFILE_GALACTIC_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
+        { 0x14, CLEFAIRY_PROFILE_SEVEN_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0xF, CLEFAIRY_PROFILE_GALACTIC_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0x14, CLEFAIRY_PROFILE_SEVEN_HIGH_REPEAT, CLEFAIRY_KIND_SHINY },
+        { 0xA, CLEFAIRY_PROFILE_GALACTIC_MEDIUM_REPEAT, CLEFAIRY_KIND_NORMAL },
+        { 0x1E, CLEFAIRY_PROFILE_SEVEN_LOW_REPEAT, CLEFAIRY_KIND_DITTO },
     },
 };
 
-const u32 Unk_ov101_021D9568[UnkEnum_ov101_021D9934_06] = {
+const u32 sClefairyRepeatChance[CLEFAIRY_PROFILE_COUNT] = {
     0x32,
     0x46,
     0x5A,
@@ -230,7 +230,7 @@ const u32 Unk_ov101_021D9568[UnkEnum_ov101_021D9934_06] = {
     0x5A
 };
 
-const UnkStruct_ov101_021D9784 Unk_ov101_021D9784[6][UnkEnum_ov101_021D9934_1_03][UnkEnum_ov101_021D6764_03] = {
+const UnkStruct_ov101_021D9784 sClefairyAnimationWeights[6][CLEFAIRY_KIND_COUNT][UnkEnum_ov101_021D6764_03] = {
     {
         {
             { 0x5, UnkEnum_ov101_021D6764_02 },
@@ -335,7 +335,7 @@ const UnkStruct_ov101_021D9784 Unk_ov101_021D9784[6][UnkEnum_ov101_021D9934_1_03
     },
 };
 
-const u32 Unk_ov101_021D9538[6] = {
+const u32 sClefairyMinorOutcomeChance[6] = {
     0x19,
     0x19,
     0x1E,
@@ -344,7 +344,7 @@ const u32 Unk_ov101_021D9538[6] = {
     0x23
 };
 
-const u32 Unk_ov101_021D9628[6][4] = {
+const u32 sClefairyMinorOutcomeWeights[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 },
     { 0x5, 0xF, 0x1E, 0x32 },
     { 0x5, 0xF, 0x1E, 0x32 },
@@ -353,7 +353,7 @@ const u32 Unk_ov101_021D9628[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 }
 };
 
-const u32 Unk_ov101_021D9580[6] = {
+const u32 sWhiteMoonChance[6] = {
     0x1,
     0x1,
     0x3,
@@ -362,7 +362,7 @@ const u32 Unk_ov101_021D9580[6] = {
     0x5
 };
 
-const u32 Unk_ov101_021D9508[6] = {
+const u32 sRedMoonChance[6] = {
     0x3,
     0x3,
     0x5,
@@ -371,7 +371,7 @@ const u32 Unk_ov101_021D9508[6] = {
     0x7
 };
 
-const u32 Unk_ov101_021D9598[6][2] = {
+const u32 sRepeatChanceDecayWeights[6][2] = {
     { 0x19, 0x14 },
     { 0x14, 0xF },
     { 0xF, 0xF },
@@ -380,7 +380,7 @@ const u32 Unk_ov101_021D9598[6][2] = {
     { 0x5, 0xA }
 };
 
-const UnkStruct_ov101_021D9AE4 Unk_ov101_021D9AE4[6][UnkEnum_ov101_021D9AE4_09] = {
+const UnkStruct_ov101_021D9AE4 sBonusTransitionWeights[6][UnkEnum_ov101_021D9AE4_09] = {
     {
         { UnkEnum_ov101_021D9AE4_08, 0xA, 0xA, 0x50 },
         { UnkEnum_ov101_021D9AE4_07, 0xA, 0x1E, 0x3C },

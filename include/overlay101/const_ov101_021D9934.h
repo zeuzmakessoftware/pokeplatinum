@@ -5,6 +5,6 @@
 
 #include "enums.h"
 
-extern const UnkStruct_ov101_021D9934 Unk_ov101_021D9934[6][UnkEnum_ov101_021D9934_06];
+extern const ClefairyProfileChance sClefairyProfileWeights[6][CLEFAIRY_PROFILE_COUNT];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9934_H
