@@ -1,7 +1,7 @@
-#ifndef POKEPLATINUM_OV101_021D59AC_H
-#define POKEPLATINUM_OV101_021D59AC_H
+#ifndef POKEPLATINUM_OVERLAY101_SLOT_MACHINE_VISUALS_H
+#define POKEPLATINUM_OVERLAY101_SLOT_MACHINE_VISUALS_H
 
-#include "overlay101/struct_ov101_021D13C8_decl.h"
+#include "overlay101/slot_machine_decl.h"
 
 #include "enums.h"
 #include "overworld_anim_manager.h"
@@ -29,4 +29,4 @@ OverworldAnimManager *ov101_021D77E4(SlotMachine *param0, UnkEnum_ov101_021D77E4
 OverworldAnimManager *ov101_021D79BC(SlotMachine *param0, u32 param1);
 OverworldAnimManager *ov101_021D7B08(SlotMachine *param0);
 
-#endif // POKEPLATINUM_OV101_021D59AC_H
+#endif // POKEPLATINUM_OVERLAY101_SLOT_MACHINE_VISUALS_H

@@ -1,0 +1,9 @@
+#ifndef POKEPLATINUM_OVERLAY101_SLOT_OUTCOME_CHANCE_PAIR_H
+#define POKEPLATINUM_OVERLAY101_SLOT_OUTCOME_CHANCE_PAIR_H
+
+typedef struct {
+    u16 clefairyWeight;
+    u16 regularWeight;
+} SlotOutcomeChancePair;
+
+#endif // POKEPLATINUM_OVERLAY101_SLOT_OUTCOME_CHANCE_PAIR_H

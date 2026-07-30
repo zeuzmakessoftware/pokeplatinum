@@ -1,7 +1,7 @@
-#ifndef POKEPLATINUM_OV101_021D0D80_H
-#define POKEPLATINUM_OV101_021D0D80_H
+#ifndef POKEPLATINUM_OVERLAY101_SLOT_MACHINE_MAIN_H
+#define POKEPLATINUM_OVERLAY101_SLOT_MACHINE_MAIN_H
 
-#include "overlay101/struct_ov101_021D13C8_decl.h"
+#include "overlay101/slot_machine_decl.h"
 
 #include "enums.h"
 #include "overlay_manager.h"
@@ -16,4 +16,4 @@ void ov101_021D1894(SlotMachine *param0, UnkEnum_ov101_021D1894 param1);
 void *ov101_021D1998(u32 param0);
 void *ov101_021D19E4(SlotMachine *param0, u32 param1, int param2);
 
-#endif // POKEPLATINUM_OV101_021D0D80_H
+#endif // POKEPLATINUM_OVERLAY101_SLOT_MACHINE_MAIN_H

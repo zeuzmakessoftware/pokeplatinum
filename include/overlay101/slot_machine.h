@@ -1,11 +1,11 @@
-#ifndef POKEPLATINUM_STRUCT_OV101_021D13C8_H
-#define POKEPLATINUM_STRUCT_OV101_021D13C8_H
+#ifndef POKEPLATINUM_OVERLAY101_SLOT_MACHINE_H
+#define POKEPLATINUM_OVERLAY101_SLOT_MACHINE_H
 
 #include <nnsys.h>
 
 #include "overlay101/struct_ov101_021D148C.h"
 #include "overlay101/struct_ov101_021D1894.h"
-#include "overlay101/struct_ov101_021D2D88.h"
+#include "overlay101/slot_reel_controller.h"
 #include "overlay101/struct_ov101_021D4714.h"
 #include "overlay101/struct_ov101_021D4764.h"
 #include "overlay101/struct_ov101_021D4F58.h"
@@ -96,4 +96,4 @@ typedef struct SlotMachine_t {
     int msgBoxFrame;
 } SlotMachine;
 
-#endif // POKEPLATINUM_STRUCT_OV101_021D13C8_H
+#endif // POKEPLATINUM_OVERLAY101_SLOT_MACHINE_H

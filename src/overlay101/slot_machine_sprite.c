@@ -1,4 +1,4 @@
-#include "overlay101/ov101_021D7E48.h"
+#include "overlay101/slot_machine_sprite.h"
 
 #include <nitro.h>
 #include <string.h>

@@ -1,16 +1,16 @@
-#include "overlay101/ov101_021D0D80.h"
+#include "overlay101/slot_machine_main.h"
 
 #include <nitro.h>
 #include <string.h>
 
 #include "generated/game_records.h"
 
-#include "struct_defs/struct_0203E348.h"
+#include "struct_defs/slot_machine_app_args.h"
 
-#include "overlay101/ov101_021D1A28.h"
-#include "overlay101/ov101_021D59AC.h"
-#include "overlay101/ov101_021D7E48.h"
-#include "overlay101/struct_ov101_021D13C8.h"
+#include "overlay101/slot_machine_game.h"
+#include "overlay101/slot_machine_visuals.h"
+#include "overlay101/slot_machine_sprite.h"
+#include "overlay101/slot_machine.h"
 #include "overlay101/struct_ov101_021D148C.h"
 #include "overlay101/struct_ov101_021D1894.h"
 
